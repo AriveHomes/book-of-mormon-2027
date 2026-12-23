@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#233b34">
-<meta name="description" content="Read the Book of Mormon in 2027 with daily Latter-day Saint summaries and practical ways to apply each passage at home.">
-<title>Book of Mormon in a Year | 2027 Reading Tracker</title>
+<meta name="description" content="Read the Book of Mormon twice in 2027 with daily Latter-day Saint summaries and practical ways to apply each passage at home.">
+<title>Book of Mormon Twice in 2027 | Reading Tracker</title>
 <style>
 :root {
   color-scheme: light;
@@ -52,15 +52,21 @@ h1 span { display: block; }
 .today { background: var(--soft); border: 1px solid transparent; border-radius: 8px; padding: 6px 12px; font-size: .86rem; font-weight: 700; }
 .today:hover, .nav-btn:hover:not(:disabled), .arrow:hover:not(:disabled) { background: #e3eddf; }
 .lesson h2 { margin: 15px 0 8px; font: 400 clamp(2rem, 4.6vw, 3.35rem)/1.06 var(--serif); letter-spacing: -.04em; overflow-wrap: anywhere; scroll-margin-top: 16px; }
-.lesson-meta { justify-content: flex-start; font-size: .85rem; color: var(--muted); gap: 12px; flex-wrap: wrap; }
-.lesson-meta span + span::before { content: "·"; color: var(--muted); margin-right: 12px; }
-.scriptures { display: flex; flex-wrap: wrap; gap: 7px 15px; margin-top: 22px; }
+.lesson-meta { justify-content: flex-start; font-size: .85rem; color: var(--muted); gap: 4px 8px; flex-wrap: wrap; }
+.lesson-meta span + span::before { content: "·"; color: var(--muted); margin-right: 8px; }
+#round-number { font-weight: 750; color: var(--accent); }
+.passage { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 23px; }
+.passage-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+.passage h3 { font: 400 1.52rem/1.2 var(--serif); margin: 0; }
+.passage-check { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; color: var(--accent); font-size: .84rem; font-weight: 650; cursor: pointer; }
+.passage-check input { accent-color: var(--accent); width: 17px; height: 17px; margin: 0; }
+.scriptures { display: flex; flex-wrap: wrap; gap: 2px 15px; margin: 3px 0 13px; }
 .scriptures a { font-weight: 650; font-size: .9rem; padding: 4px 0; }
-.summary { border-top: 1px solid var(--line); padding: 22px 0 0; margin-top: 20px; }
-.summary h3, .application h3 { font: 400 1.4rem/1.22 var(--serif); margin: 0 0 8px; }
+.summary h4, .application h4 { font: 400 1.18rem/1.22 var(--serif); margin: 0 0 6px; }
 .summary p, .application p { font-size: 1rem; line-height: 1.65; max-width: 65ch; }
-.application { margin-top: 21px; border-left: 3px solid var(--honey); border-radius: 0 10px 10px 0; padding: 15px 17px 16px; background: var(--note); }
-.application h3 { color: #65421f; }
+.application { margin-top: 13px; border-left: 3px solid var(--honey); border-radius: 0 10px 10px 0; padding: 13px 15px; background: var(--note); }
+.application h4 { color: #65421f; }
+.finish-summary { font-size: .85rem; color: var(--muted); }
 .finish { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 23px; }
 .mark { min-height: 46px; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 9px; padding: 9px 16px; font-weight: 700; }
 .mark:hover { background: #174333; }
@@ -77,6 +83,10 @@ progress { appearance: none; border: 0; display: block; width: 100%; height: 8px
 progress::-webkit-progress-bar { background: #e6e9df; }
 progress::-webkit-progress-value { background: var(--accent); border-radius: 12px; }
 progress::-moz-progress-bar { background: var(--accent); border-radius: 12px; }
+.round-stats { margin: 12px 0 3px; display: grid; gap: 6px; }
+.round-stats div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: .83rem; color: var(--muted); }
+.round-stats dt { font-weight: 650; color: var(--ink); }
+.round-stats dd { margin: 0; }
 .next-open { border: 0; background: none; padding: 5px 0; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; font-size: .86rem; font-weight: 700; }
 .month-controls { margin: 13px 0 10px; }
 .month-controls select { min-width: 0; flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 7px; padding: 0 8px; background-color: var(--card); font-weight: 650; font-size: .88rem; }
@@ -123,8 +133,8 @@ footer details p { max-width: 72ch; margin: 8px 0; }
       <span class="year">January 1 – December 31, 2027</span>
       <a href="#calendar">Jump to calendar ↓</a>
     </div>
-    <h1><span>Book of Mormon</span> <span>in a Year</span></h1>
-    <p class="subtitle">Daily scripture study for faith, marriage, and family life.</p>
+    <h1><span>Book of Mormon</span> <span>Twice in 2027</span></h1>
+    <p class="subtitle">Read the full book January–June, then again July–December.</p>
   </div>
 </header>
 <main class="shell layout">
@@ -134,18 +144,11 @@ footer details p { max-width: 72ch; margin: 8px 0; }
       <button type="button" class="today" id="today">Today</button>
     </div>
     <h2 id="reading" tabindex="-1"></h2>
-    <div class="lesson-meta"><span id="day-number"></span><span id="verse-count"></span></div>
-    <div class="scriptures" id="scriptures" aria-label="Open the assigned verses"></div>
-    <section class="summary" aria-labelledby="summary-title">
-      <h3 id="summary-title">What you read</h3>
-      <p id="summary-text"></p>
-    </section>
-    <section class="application" aria-labelledby="application-title">
-      <h3 id="application-title">Live it today</h3>
-      <p id="application-text"></p>
-    </section>
+    <div class="lesson-meta"><span id="round-number"></span><span id="day-number"></span><span id="verse-count"></span></div>
+    <div id="passages"></div>
     <div class="finish">
-      <button type="button" class="mark" id="complete" aria-pressed="false">Mark as read</button>
+      <button type="button" class="mark" id="complete" aria-pressed="false">Mark day as read</button>
+      <span class="finish-summary" id="passage-count"></span>
       <span class="status" id="status" role="status"></span>
     </div>
     <nav class="day-nav" aria-label="Browse daily readings">
@@ -158,6 +161,10 @@ footer details p { max-width: 72ch; margin: 8px 0; }
       <div class="side-title"><h2 id="progress-heading">Your progress</h2></div>
       <label for="progress" class="progress-label" id="progress-label"></label>
       <progress id="progress" value="0" max="365"></progress>
+      <dl class="round-stats">
+        <div><dt>First read · Jan–Jun</dt><dd id="first-progress"></dd></div>
+        <div><dt>Second read · Jul–Dec</dt><dd id="second-progress"></dd></div>
+      </dl>
       <button type="button" class="next-open" id="resume">Next unread day →</button>
     </section>
     <section class="panel" id="calendar" aria-labelledby="calendar-heading">
@@ -176,12 +183,30 @@ footer details p { max-width: 72ch; margin: 8px 0; }
 <footer class="shell">
   <details>
     <summary>About this reading plan</summary>
-    <p>Read the assigned verses, use the summary to check your understanding, and choose one way to live the principle. If you miss a day, use <strong>Next unread day</strong> to pick up where you left off. The plan covers 1 Nephi 1 through Moroni 10, averaging about 18 verses a day. The <a href="https://www.churchofjesuschrist.org/study/scriptures/bofm?lang=eng" target="_blank" rel="noopener">Introduction and witnesses</a> are available separately.</p>
+    <p>The first reading runs from January 1 through June 30 and the second from July 1 through December 31. Both cover 1 Nephi 1 through Moroni 10, averaging about 36 verses a day across the year. The <a href="https://www.churchofjesuschrist.org/study/scriptures/bofm?lang=eng" target="_blank" rel="noopener">Introduction and witnesses</a> are available separately.</p>
+    <p>Read each passage and use its summary to check your understanding. Pick one idea to try from <strong>Live it today</strong>. You can check off passages one at a time or mark the whole day. Use <strong>Next unread day</strong> to pick up where you left off.</p>
     <p>The summaries and applications are study notes written from a Latter-day Saint perspective. Scripture links open the official Book of Mormon on the Church’s website. Your checkmarks are saved in this browser on this device.</p>
   </details>
 </footer>
 <noscript><p class="shell">Enable JavaScript to use the reading calendar and checkmarks.</p></noscript>
 
+<template id="passage-template">
+  <section class="passage">
+    <div class="passage-heading">
+      <h3></h3>
+      <label class="passage-check"><input type="checkbox"> Passage read</label>
+    </div>
+    <div class="scriptures"></div>
+    <div class="summary">
+      <h4>What you read</h4>
+      <p></p>
+    </div>
+    <div class="application">
+      <h4>Live it today</h4>
+      <p></p>
+    </div>
+  </section>
+</template>
 <script type="application/json" id="lessons">[
   {"date": "2027-01-01", "reading": "1 Nephi 1", "count": 20, "summary": "Lehi prays for Jerusalem and sees visions that warn of its destruction and foretell the Messiah. Some people threaten him, but Nephi opens his record by pointing to the Lord’s mercy toward those who exercise faith.", "application": "Lehi notices trouble and brings it to God in prayer. Tonight, name one concern about each of your kids privately with Heavenly Father. Choose one child to check in with tomorrow and listen to what they say.", "parts": [{"label": "1 Nephi 1", "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/1?lang=eng"}]},
   {"date": "2027-01-02", "reading": "1 Nephi 2", "count": 24, "summary": "Lehi leaves Jerusalem with his family and gives thanks in the wilderness. Nephi asks God to help him understand his father’s words. The Lord softens his heart, showing what can happen when we take our questions to God.", "application": "Nephi asks the Lord to soften his own heart. Before repeating an instruction your child is resisting, ask, “What part of this feels hard to you?” Give them room to answer, then explain why the expectation matters.", "parts": [{"label": "1 Nephi 2", "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/2?lang=eng"}]},
@@ -549,14 +574,391 @@ footer details p { max-width: 72ch; margin: 8px 0; }
   {"date": "2027-12-30", "reading": "Moroni 10:8–25", "count": 18, "summary": "Moroni lists different spiritual gifts and teaches that they all come from the same God to bless people. He asks readers to remember God’s power and exercise faith, hope, and charity.", "application": "Moroni lists many different gifts from the same God. Tell each of your five kids one gift you see in them that helps someone else. Name a time you actually saw that gift at work.", "parts": [{"label": "Moroni 10:8–25", "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/moro/10?lang=eng#p8"}]},
   {"date": "2027-12-31", "reading": "Moroni 10:26–34", "count": 9, "summary": "Moroni’s final invitation is to come to Jesus Christ and be perfected in Him. He teaches that Christ’s grace can sanctify those who turn to Him and closes by looking forward to meeting readers before God.", "application": "Moroni closes by inviting us to come to Christ and rely on His grace. Ask your spouse and kids which practice helped your family most this year. Choose one to carry forward and write down what you’re thankful Christ helped you change.", "parts": [{"label": "Moroni 10:26–34", "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/moro/10?lang=eng#p26"}]}
 ]</script>
+<script type="application/json" id="reading-plan">[
+  {"date": "2027-01-01", "round": 1, "day": 1, "first": 0, "last": 2, "reading": "1 Nephi 1–2"},
+  {"date": "2027-01-02", "round": 1, "day": 2, "first": 2, "last": 4, "reading": "1 Nephi 3"},
+  {"date": "2027-01-03", "round": 1, "day": 3, "first": 4, "last": 6, "reading": "1 Nephi 4"},
+  {"date": "2027-01-04", "round": 1, "day": 4, "first": 6, "last": 7, "reading": "1 Nephi 5–6"},
+  {"date": "2027-01-05", "round": 1, "day": 5, "first": 7, "last": 9, "reading": "1 Nephi 7:1–8:18"},
+  {"date": "2027-01-06", "round": 1, "day": 6, "first": 9, "last": 10, "reading": "1 Nephi 8:19–9:6"},
+  {"date": "2027-01-07", "round": 1, "day": 7, "first": 10, "last": 12, "reading": "1 Nephi 10:1–11:23"},
+  {"date": "2027-01-08", "round": 1, "day": 8, "first": 12, "last": 14, "reading": "1 Nephi 11:24–12:23"},
+  {"date": "2027-01-09", "round": 1, "day": 9, "first": 14, "last": 16, "reading": "1 Nephi 13"},
+  {"date": "2027-01-10", "round": 1, "day": 10, "first": 16, "last": 18, "reading": "1 Nephi 14"},
+  {"date": "2027-01-11", "round": 1, "day": 11, "first": 18, "last": 20, "reading": "1 Nephi 15"},
+  {"date": "2027-01-12", "round": 1, "day": 12, "first": 20, "last": 22, "reading": "1 Nephi 16"},
+  {"date": "2027-01-13", "round": 1, "day": 13, "first": 22, "last": 24, "reading": "1 Nephi 17:1–35"},
+  {"date": "2027-01-14", "round": 1, "day": 14, "first": 24, "last": 26, "reading": "1 Nephi 17:36–18:25"},
+  {"date": "2027-01-15", "round": 1, "day": 15, "first": 26, "last": 28, "reading": "1 Nephi 19–20"},
+  {"date": "2027-01-16", "round": 1, "day": 16, "first": 28, "last": 31, "reading": "1 Nephi 21:1–22:14"},
+  {"date": "2027-01-17", "round": 1, "day": 17, "first": 31, "last": 33, "reading": "1 Nephi 22:15 to 2 Nephi 1:15"},
+  {"date": "2027-01-18", "round": 1, "day": 18, "first": 33, "last": 35, "reading": "2 Nephi 1:16–2:13"},
+  {"date": "2027-01-19", "round": 1, "day": 19, "first": 35, "last": 37, "reading": "2 Nephi 2:14–3:25"},
+  {"date": "2027-01-20", "round": 1, "day": 20, "first": 37, "last": 39, "reading": "2 Nephi 4"},
+  {"date": "2027-01-21", "round": 1, "day": 21, "first": 39, "last": 41, "reading": "2 Nephi 5"},
+  {"date": "2027-01-22", "round": 1, "day": 22, "first": 41, "last": 43, "reading": "2 Nephi 6:1–8:11"},
+  {"date": "2027-01-23", "round": 1, "day": 23, "first": 43, "last": 45, "reading": "2 Nephi 8:12–9:16"},
+  {"date": "2027-01-24", "round": 1, "day": 24, "first": 45, "last": 47, "reading": "2 Nephi 9:17–54"},
+  {"date": "2027-01-25", "round": 1, "day": 25, "first": 47, "last": 48, "reading": "2 Nephi 10"},
+  {"date": "2027-01-26", "round": 1, "day": 26, "first": 48, "last": 49, "reading": "2 Nephi 11–12"},
+  {"date": "2027-01-27", "round": 1, "day": 27, "first": 49, "last": 50, "reading": "2 Nephi 13"},
+  {"date": "2027-01-28", "round": 1, "day": 28, "first": 50, "last": 52, "reading": "2 Nephi 14–15"},
+  {"date": "2027-01-29", "round": 1, "day": 29, "first": 52, "last": 54, "reading": "2 Nephi 16–17"},
+  {"date": "2027-01-30", "round": 1, "day": 30, "first": 54, "last": 56, "reading": "2 Nephi 18–19"},
+  {"date": "2027-01-31", "round": 1, "day": 31, "first": 56, "last": 58, "reading": "2 Nephi 20"},
+  {"date": "2027-02-01", "round": 1, "day": 32, "first": 58, "last": 60, "reading": "2 Nephi 21–23"},
+  {"date": "2027-02-02", "round": 1, "day": 33, "first": 60, "last": 62, "reading": "2 Nephi 24"},
+  {"date": "2027-02-03", "round": 1, "day": 34, "first": 62, "last": 65, "reading": "2 Nephi 25:1–26:13"},
+  {"date": "2027-02-04", "round": 1, "day": 35, "first": 65, "last": 67, "reading": "2 Nephi 26:14–27:17"},
+  {"date": "2027-02-05", "round": 1, "day": 36, "first": 67, "last": 69, "reading": "2 Nephi 27:18–28:16"},
+  {"date": "2027-02-06", "round": 1, "day": 37, "first": 69, "last": 71, "reading": "2 Nephi 28:17–29:14"},
+  {"date": "2027-02-07", "round": 1, "day": 38, "first": 71, "last": 73, "reading": "2 Nephi 30:1–31:13"},
+  {"date": "2027-02-08", "round": 1, "day": 39, "first": 73, "last": 75, "reading": "2 Nephi 31:14–33:15"},
+  {"date": "2027-02-09", "round": 1, "day": 40, "first": 75, "last": 77, "reading": "Jacob 1:1–2:21"},
+  {"date": "2027-02-10", "round": 1, "day": 41, "first": 77, "last": 79, "reading": "Jacob 2:22–3:14"},
+  {"date": "2027-02-11", "round": 1, "day": 42, "first": 79, "last": 81, "reading": "Jacob 4:1–5:14"},
+  {"date": "2027-02-12", "round": 1, "day": 43, "first": 81, "last": 83, "reading": "Jacob 5:15–48"},
+  {"date": "2027-02-13", "round": 1, "day": 44, "first": 83, "last": 85, "reading": "Jacob 5:49–77"},
+  {"date": "2027-02-14", "round": 1, "day": 45, "first": 85, "last": 88, "reading": "Jacob 6–7"},
+  {"date": "2027-02-15", "round": 1, "day": 46, "first": 88, "last": 90, "reading": "Enos 1:1 to Jarom 1:15"},
+  {"date": "2027-02-16", "round": 1, "day": 47, "first": 90, "last": 92, "reading": "Omni 1"},
+  {"date": "2027-02-17", "round": 1, "day": 48, "first": 92, "last": 94, "reading": "Words of Mormon 1:1 to Mosiah 1:18"},
+  {"date": "2027-02-18", "round": 1, "day": 49, "first": 94, "last": 96, "reading": "Mosiah 2"},
+  {"date": "2027-02-19", "round": 1, "day": 50, "first": 96, "last": 99, "reading": "Mosiah 3:1–4:12"},
+  {"date": "2027-02-20", "round": 1, "day": 51, "first": 99, "last": 101, "reading": "Mosiah 4:13–6:7"},
+  {"date": "2027-02-21", "round": 1, "day": 52, "first": 101, "last": 103, "reading": "Mosiah 7"},
+  {"date": "2027-02-22", "round": 1, "day": 53, "first": 103, "last": 105, "reading": "Mosiah 8–9"},
+  {"date": "2027-02-23", "round": 1, "day": 54, "first": 105, "last": 107, "reading": "Mosiah 10:1–11:15"},
+  {"date": "2027-02-24", "round": 1, "day": 55, "first": 107, "last": 109, "reading": "Mosiah 11:16–12:19"},
+  {"date": "2027-02-25", "round": 1, "day": 56, "first": 109, "last": 111, "reading": "Mosiah 12:20–13:24"},
+  {"date": "2027-02-26", "round": 1, "day": 57, "first": 111, "last": 113, "reading": "Mosiah 13:25–15:19"},
+  {"date": "2027-02-27", "round": 1, "day": 58, "first": 113, "last": 115, "reading": "Mosiah 15:20–16:15"},
+  {"date": "2027-02-28", "round": 1, "day": 59, "first": 115, "last": 117, "reading": "Mosiah 17:1–18:17"},
+  {"date": "2027-03-01", "round": 1, "day": 60, "first": 117, "last": 119, "reading": "Mosiah 18:18–19:15"},
+  {"date": "2027-03-02", "round": 1, "day": 61, "first": 119, "last": 121, "reading": "Mosiah 19:16–20:26"},
+  {"date": "2027-03-03", "round": 1, "day": 62, "first": 121, "last": 123, "reading": "Mosiah 21"},
+  {"date": "2027-03-04", "round": 1, "day": 63, "first": 123, "last": 125, "reading": "Mosiah 22:1–23:22"},
+  {"date": "2027-03-05", "round": 1, "day": 64, "first": 125, "last": 127, "reading": "Mosiah 23:23–24:12"},
+  {"date": "2027-03-06", "round": 1, "day": 65, "first": 127, "last": 129, "reading": "Mosiah 24:13–25:24"},
+  {"date": "2027-03-07", "round": 1, "day": 66, "first": 129, "last": 131, "reading": "Mosiah 26"},
+  {"date": "2027-03-08", "round": 1, "day": 67, "first": 131, "last": 134, "reading": "Mosiah 27"},
+  {"date": "2027-03-09", "round": 1, "day": 68, "first": 134, "last": 136, "reading": "Mosiah 28:1–29:23"},
+  {"date": "2027-03-10", "round": 1, "day": 69, "first": 136, "last": 138, "reading": "Mosiah 29:24 to Alma 1:15"},
+  {"date": "2027-03-11", "round": 1, "day": 70, "first": 138, "last": 140, "reading": "Alma 1:16–2:19"},
+  {"date": "2027-03-12", "round": 1, "day": 71, "first": 140, "last": 142, "reading": "Alma 2:20–3:27"},
+  {"date": "2027-03-13", "round": 1, "day": 72, "first": 142, "last": 144, "reading": "Alma 4:1–5:14"},
+  {"date": "2027-03-14", "round": 1, "day": 73, "first": 144, "last": 146, "reading": "Alma 5:15–48"},
+  {"date": "2027-03-15", "round": 1, "day": 74, "first": 146, "last": 148, "reading": "Alma 5:49–7:13"},
+  {"date": "2027-03-16", "round": 1, "day": 75, "first": 148, "last": 150, "reading": "Alma 7:14–8:18"},
+  {"date": "2027-03-17", "round": 1, "day": 76, "first": 150, "last": 152, "reading": "Alma 8:19–9:14"},
+  {"date": "2027-03-18", "round": 1, "day": 77, "first": 152, "last": 154, "reading": "Alma 9:15–10:14"},
+  {"date": "2027-03-19", "round": 1, "day": 78, "first": 154, "last": 156, "reading": "Alma 10:15–11:25"},
+  {"date": "2027-03-20", "round": 1, "day": 79, "first": 156, "last": 158, "reading": "Alma 11:26–12:18"},
+  {"date": "2027-03-21", "round": 1, "day": 80, "first": 158, "last": 160, "reading": "Alma 12:19–13:16"},
+  {"date": "2027-03-22", "round": 1, "day": 81, "first": 160, "last": 162, "reading": "Alma 13:17–14:16"},
+  {"date": "2027-03-23", "round": 1, "day": 82, "first": 162, "last": 164, "reading": "Alma 14:17–15:19"},
+  {"date": "2027-03-24", "round": 1, "day": 83, "first": 164, "last": 166, "reading": "Alma 16:1–17:17"},
+  {"date": "2027-03-25", "round": 1, "day": 84, "first": 166, "last": 168, "reading": "Alma 17:18–18:23"},
+  {"date": "2027-03-26", "round": 1, "day": 85, "first": 168, "last": 170, "reading": "Alma 18:24–19:16"},
+  {"date": "2027-03-27", "round": 1, "day": 86, "first": 170, "last": 172, "reading": "Alma 19:17–20:15"},
+  {"date": "2027-03-28", "round": 1, "day": 87, "first": 172, "last": 174, "reading": "Alma 20:16–21:23"},
+  {"date": "2027-03-29", "round": 1, "day": 88, "first": 174, "last": 176, "reading": "Alma 22"},
+  {"date": "2027-03-30", "round": 1, "day": 89, "first": 176, "last": 178, "reading": "Alma 23:1–24:19"},
+  {"date": "2027-03-31", "round": 1, "day": 90, "first": 178, "last": 180, "reading": "Alma 24:20–25:17"},
+  {"date": "2027-04-01", "round": 1, "day": 91, "first": 180, "last": 182, "reading": "Alma 26"},
+  {"date": "2027-04-02", "round": 1, "day": 92, "first": 182, "last": 185, "reading": "Alma 27–28"},
+  {"date": "2027-04-03", "round": 1, "day": 93, "first": 185, "last": 187, "reading": "Alma 29:1–30:18"},
+  {"date": "2027-04-04", "round": 1, "day": 94, "first": 187, "last": 189, "reading": "Alma 30:19–60"},
+  {"date": "2027-04-05", "round": 1, "day": 95, "first": 189, "last": 191, "reading": "Alma 31"},
+  {"date": "2027-04-06", "round": 1, "day": 96, "first": 191, "last": 193, "reading": "Alma 32:1–28"},
+  {"date": "2027-04-07", "round": 1, "day": 97, "first": 193, "last": 195, "reading": "Alma 32:29–33:23"},
+  {"date": "2027-04-08", "round": 1, "day": 98, "first": 195, "last": 198, "reading": "Alma 34"},
+  {"date": "2027-04-09", "round": 1, "day": 99, "first": 198, "last": 200, "reading": "Alma 35:1–36:15"},
+  {"date": "2027-04-10", "round": 1, "day": 100, "first": 200, "last": 202, "reading": "Alma 36:16–37:20"},
+  {"date": "2027-04-11", "round": 1, "day": 101, "first": 202, "last": 204, "reading": "Alma 37:21–47"},
+  {"date": "2027-04-12", "round": 1, "day": 102, "first": 204, "last": 206, "reading": "Alma 38–39"},
+  {"date": "2027-04-13", "round": 1, "day": 103, "first": 206, "last": 208, "reading": "Alma 40–41"},
+  {"date": "2027-04-14", "round": 1, "day": 104, "first": 208, "last": 210, "reading": "Alma 42"},
+  {"date": "2027-04-15", "round": 1, "day": 105, "first": 210, "last": 212, "reading": "Alma 43:1–38"},
+  {"date": "2027-04-16", "round": 1, "day": 106, "first": 212, "last": 214, "reading": "Alma 43:39–44:24"},
+  {"date": "2027-04-17", "round": 1, "day": 107, "first": 214, "last": 215, "reading": "Alma 45"},
+  {"date": "2027-04-18", "round": 1, "day": 108, "first": 215, "last": 217, "reading": "Alma 46"},
+  {"date": "2027-04-19", "round": 1, "day": 109, "first": 217, "last": 219, "reading": "Alma 47"},
+  {"date": "2027-04-20", "round": 1, "day": 110, "first": 219, "last": 221, "reading": "Alma 48:1–49:17"},
+  {"date": "2027-04-21", "round": 1, "day": 111, "first": 221, "last": 223, "reading": "Alma 49:18–50:23"},
+  {"date": "2027-04-22", "round": 1, "day": 112, "first": 223, "last": 225, "reading": "Alma 50:24–51:21"},
+  {"date": "2027-04-23", "round": 1, "day": 113, "first": 225, "last": 227, "reading": "Alma 51:22–52:19"},
+  {"date": "2027-04-24", "round": 1, "day": 114, "first": 227, "last": 229, "reading": "Alma 52:20–53:23"},
+  {"date": "2027-04-25", "round": 1, "day": 115, "first": 229, "last": 231, "reading": "Alma 54:1–55:17"},
+  {"date": "2027-04-26", "round": 1, "day": 116, "first": 231, "last": 233, "reading": "Alma 55:18–56:19"},
+  {"date": "2027-04-27", "round": 1, "day": 117, "first": 233, "last": 235, "reading": "Alma 56:20–57"},
+  {"date": "2027-04-28", "round": 1, "day": 118, "first": 235, "last": 237, "reading": "Alma 57"},
+  {"date": "2027-04-29", "round": 1, "day": 119, "first": 237, "last": 239, "reading": "Alma 58"},
+  {"date": "2027-04-30", "round": 1, "day": 120, "first": 239, "last": 241, "reading": "Alma 59:1–60:17"},
+  {"date": "2027-05-01", "round": 1, "day": 121, "first": 241, "last": 243, "reading": "Alma 60:18–61:21"},
+  {"date": "2027-05-02", "round": 1, "day": 122, "first": 243, "last": 245, "reading": "Alma 62:1–36"},
+  {"date": "2027-05-03", "round": 1, "day": 123, "first": 245, "last": 247, "reading": "Alma 62:37–63:17"},
+  {"date": "2027-05-04", "round": 1, "day": 124, "first": 247, "last": 249, "reading": "Helaman 1"},
+  {"date": "2027-05-05", "round": 1, "day": 125, "first": 249, "last": 251, "reading": "Helaman 2:1–3:22"},
+  {"date": "2027-05-06", "round": 1, "day": 126, "first": 251, "last": 253, "reading": "Helaman 3:23–4:26"},
+  {"date": "2027-05-07", "round": 1, "day": 127, "first": 253, "last": 256, "reading": "Helaman 5:1–39"},
+  {"date": "2027-05-08", "round": 1, "day": 128, "first": 256, "last": 258, "reading": "Helaman 5:40–6:19"},
+  {"date": "2027-05-09", "round": 1, "day": 129, "first": 258, "last": 260, "reading": "Helaman 6:20–7:16"},
+  {"date": "2027-05-10", "round": 1, "day": 130, "first": 260, "last": 263, "reading": "Helaman 7:17–8:28"},
+  {"date": "2027-05-11", "round": 1, "day": 131, "first": 263, "last": 265, "reading": "Helaman 9"},
+  {"date": "2027-05-12", "round": 1, "day": 132, "first": 265, "last": 267, "reading": "Helaman 10:1–11:18"},
+  {"date": "2027-05-13", "round": 1, "day": 133, "first": 267, "last": 269, "reading": "Helaman 11:19–12:26"},
+  {"date": "2027-05-14", "round": 1, "day": 134, "first": 269, "last": 271, "reading": "Helaman 13"},
+  {"date": "2027-05-15", "round": 1, "day": 135, "first": 271, "last": 273, "reading": "Helaman 14"},
+  {"date": "2027-05-16", "round": 1, "day": 136, "first": 273, "last": 275, "reading": "Helaman 15–16"},
+  {"date": "2027-05-17", "round": 1, "day": 137, "first": 275, "last": 277, "reading": "3 Nephi 1"},
+  {"date": "2027-05-18", "round": 1, "day": 138, "first": 277, "last": 279, "reading": "3 Nephi 2–3"},
+  {"date": "2027-05-19", "round": 1, "day": 139, "first": 279, "last": 281, "reading": "3 Nephi 4"},
+  {"date": "2027-05-20", "round": 1, "day": 140, "first": 281, "last": 283, "reading": "3 Nephi 5:1–6:14"},
+  {"date": "2027-05-21", "round": 1, "day": 141, "first": 283, "last": 285, "reading": "3 Nephi 6:15–7:26"},
+  {"date": "2027-05-22", "round": 1, "day": 142, "first": 285, "last": 286, "reading": "3 Nephi 8"},
+  {"date": "2027-05-23", "round": 1, "day": 143, "first": 286, "last": 288, "reading": "3 Nephi 9–10"},
+  {"date": "2027-05-24", "round": 1, "day": 144, "first": 288, "last": 291, "reading": "3 Nephi 11"},
+  {"date": "2027-05-25", "round": 1, "day": 145, "first": 291, "last": 293, "reading": "3 Nephi 12:1–37"},
+  {"date": "2027-05-26", "round": 1, "day": 146, "first": 293, "last": 295, "reading": "3 Nephi 12:38–13:18"},
+  {"date": "2027-05-27", "round": 1, "day": 147, "first": 295, "last": 297, "reading": "3 Nephi 13:19–14:27"},
+  {"date": "2027-05-28", "round": 1, "day": 148, "first": 297, "last": 299, "reading": "3 Nephi 15–16"},
+  {"date": "2027-05-29", "round": 1, "day": 149, "first": 299, "last": 301, "reading": "3 Nephi 17:1–18:17"},
+  {"date": "2027-05-30", "round": 1, "day": 150, "first": 301, "last": 303, "reading": "3 Nephi 18:18–19:14"},
+  {"date": "2027-05-31", "round": 1, "day": 151, "first": 303, "last": 305, "reading": "3 Nephi 19:15–20:22"},
+  {"date": "2027-06-01", "round": 1, "day": 152, "first": 305, "last": 307, "reading": "3 Nephi 20:23–21:18"},
+  {"date": "2027-06-02", "round": 1, "day": 153, "first": 307, "last": 310, "reading": "3 Nephi 21:19–23:14"},
+  {"date": "2027-06-03", "round": 1, "day": 154, "first": 310, "last": 312, "reading": "3 Nephi 24–26"},
+  {"date": "2027-06-04", "round": 1, "day": 155, "first": 312, "last": 314, "reading": "3 Nephi 27"},
+  {"date": "2027-06-05", "round": 1, "day": 156, "first": 314, "last": 316, "reading": "3 Nephi 28"},
+  {"date": "2027-06-06", "round": 1, "day": 157, "first": 316, "last": 318, "reading": "3 Nephi 29:1 to 4 Nephi 1:23"},
+  {"date": "2027-06-07", "round": 1, "day": 158, "first": 318, "last": 319, "reading": "4 Nephi 1:24–49"},
+  {"date": "2027-06-08", "round": 1, "day": 159, "first": 319, "last": 321, "reading": "Mormon 1:1–2:15"},
+  {"date": "2027-06-09", "round": 1, "day": 160, "first": 321, "last": 323, "reading": "Mormon 2:16–3:22"},
+  {"date": "2027-06-10", "round": 1, "day": 161, "first": 323, "last": 325, "reading": "Mormon 4–5"},
+  {"date": "2027-06-11", "round": 1, "day": 162, "first": 325, "last": 327, "reading": "Mormon 6–7"},
+  {"date": "2027-06-12", "round": 1, "day": 163, "first": 327, "last": 329, "reading": "Mormon 8"},
+  {"date": "2027-06-13", "round": 1, "day": 164, "first": 329, "last": 331, "reading": "Mormon 9"},
+  {"date": "2027-06-14", "round": 1, "day": 165, "first": 331, "last": 333, "reading": "Ether 1"},
+  {"date": "2027-06-15", "round": 1, "day": 166, "first": 333, "last": 335, "reading": "Ether 2:1–3:16"},
+  {"date": "2027-06-16", "round": 1, "day": 167, "first": 335, "last": 337, "reading": "Ether 3:17–5:6"},
+  {"date": "2027-06-17", "round": 1, "day": 168, "first": 337, "last": 339, "reading": "Ether 6"},
+  {"date": "2027-06-18", "round": 1, "day": 169, "first": 339, "last": 340, "reading": "Ether 7"},
+  {"date": "2027-06-19", "round": 1, "day": 170, "first": 340, "last": 341, "reading": "Ether 8"},
+  {"date": "2027-06-20", "round": 1, "day": 171, "first": 341, "last": 343, "reading": "Ether 9"},
+  {"date": "2027-06-21", "round": 1, "day": 172, "first": 343, "last": 345, "reading": "Ether 10"},
+  {"date": "2027-06-22", "round": 1, "day": 173, "first": 345, "last": 347, "reading": "Ether 11:1–12:22"},
+  {"date": "2027-06-23", "round": 1, "day": 174, "first": 347, "last": 349, "reading": "Ether 12:23–13:12"},
+  {"date": "2027-06-24", "round": 1, "day": 175, "first": 349, "last": 351, "reading": "Ether 13:13–14:17"},
+  {"date": "2027-06-25", "round": 1, "day": 176, "first": 351, "last": 353, "reading": "Ether 14:18–15:19"},
+  {"date": "2027-06-26", "round": 1, "day": 177, "first": 353, "last": 356, "reading": "Ether 15:20 to Moroni 6:9"},
+  {"date": "2027-06-27", "round": 1, "day": 178, "first": 356, "last": 358, "reading": "Moroni 7:1–33"},
+  {"date": "2027-06-28", "round": 1, "day": 179, "first": 358, "last": 360, "reading": "Moroni 7:34–8:16"},
+  {"date": "2027-06-29", "round": 1, "day": 180, "first": 360, "last": 362, "reading": "Moroni 8:17–9:26"},
+  {"date": "2027-06-30", "round": 1, "day": 181, "first": 362, "last": 365, "reading": "Moroni 10"},
+  {"date": "2027-07-01", "round": 2, "day": 1, "first": 0, "last": 2, "reading": "1 Nephi 1–2"},
+  {"date": "2027-07-02", "round": 2, "day": 2, "first": 2, "last": 4, "reading": "1 Nephi 3"},
+  {"date": "2027-07-03", "round": 2, "day": 3, "first": 4, "last": 6, "reading": "1 Nephi 4"},
+  {"date": "2027-07-04", "round": 2, "day": 4, "first": 6, "last": 7, "reading": "1 Nephi 5–6"},
+  {"date": "2027-07-05", "round": 2, "day": 5, "first": 7, "last": 9, "reading": "1 Nephi 7:1–8:18"},
+  {"date": "2027-07-06", "round": 2, "day": 6, "first": 9, "last": 10, "reading": "1 Nephi 8:19–9:6"},
+  {"date": "2027-07-07", "round": 2, "day": 7, "first": 10, "last": 12, "reading": "1 Nephi 10:1–11:23"},
+  {"date": "2027-07-08", "round": 2, "day": 8, "first": 12, "last": 14, "reading": "1 Nephi 11:24–12:23"},
+  {"date": "2027-07-09", "round": 2, "day": 9, "first": 14, "last": 16, "reading": "1 Nephi 13"},
+  {"date": "2027-07-10", "round": 2, "day": 10, "first": 16, "last": 18, "reading": "1 Nephi 14"},
+  {"date": "2027-07-11", "round": 2, "day": 11, "first": 18, "last": 20, "reading": "1 Nephi 15"},
+  {"date": "2027-07-12", "round": 2, "day": 12, "first": 20, "last": 22, "reading": "1 Nephi 16"},
+  {"date": "2027-07-13", "round": 2, "day": 13, "first": 22, "last": 24, "reading": "1 Nephi 17:1–35"},
+  {"date": "2027-07-14", "round": 2, "day": 14, "first": 24, "last": 26, "reading": "1 Nephi 17:36–18:25"},
+  {"date": "2027-07-15", "round": 2, "day": 15, "first": 26, "last": 28, "reading": "1 Nephi 19–20"},
+  {"date": "2027-07-16", "round": 2, "day": 16, "first": 28, "last": 31, "reading": "1 Nephi 21:1–22:14"},
+  {"date": "2027-07-17", "round": 2, "day": 17, "first": 31, "last": 33, "reading": "1 Nephi 22:15 to 2 Nephi 1:15"},
+  {"date": "2027-07-18", "round": 2, "day": 18, "first": 33, "last": 35, "reading": "2 Nephi 1:16–2:13"},
+  {"date": "2027-07-19", "round": 2, "day": 19, "first": 35, "last": 37, "reading": "2 Nephi 2:14–3:25"},
+  {"date": "2027-07-20", "round": 2, "day": 20, "first": 37, "last": 39, "reading": "2 Nephi 4"},
+  {"date": "2027-07-21", "round": 2, "day": 21, "first": 39, "last": 41, "reading": "2 Nephi 5"},
+  {"date": "2027-07-22", "round": 2, "day": 22, "first": 41, "last": 43, "reading": "2 Nephi 6:1–8:11"},
+  {"date": "2027-07-23", "round": 2, "day": 23, "first": 43, "last": 45, "reading": "2 Nephi 8:12–9:16"},
+  {"date": "2027-07-24", "round": 2, "day": 24, "first": 45, "last": 47, "reading": "2 Nephi 9:17–54"},
+  {"date": "2027-07-25", "round": 2, "day": 25, "first": 47, "last": 48, "reading": "2 Nephi 10"},
+  {"date": "2027-07-26", "round": 2, "day": 26, "first": 48, "last": 49, "reading": "2 Nephi 11–12"},
+  {"date": "2027-07-27", "round": 2, "day": 27, "first": 49, "last": 50, "reading": "2 Nephi 13"},
+  {"date": "2027-07-28", "round": 2, "day": 28, "first": 50, "last": 52, "reading": "2 Nephi 14–15"},
+  {"date": "2027-07-29", "round": 2, "day": 29, "first": 52, "last": 54, "reading": "2 Nephi 16–17"},
+  {"date": "2027-07-30", "round": 2, "day": 30, "first": 54, "last": 56, "reading": "2 Nephi 18–19"},
+  {"date": "2027-07-31", "round": 2, "day": 31, "first": 56, "last": 58, "reading": "2 Nephi 20"},
+  {"date": "2027-08-01", "round": 2, "day": 32, "first": 58, "last": 60, "reading": "2 Nephi 21–23"},
+  {"date": "2027-08-02", "round": 2, "day": 33, "first": 60, "last": 62, "reading": "2 Nephi 24"},
+  {"date": "2027-08-03", "round": 2, "day": 34, "first": 62, "last": 64, "reading": "2 Nephi 25"},
+  {"date": "2027-08-04", "round": 2, "day": 35, "first": 64, "last": 66, "reading": "2 Nephi 26"},
+  {"date": "2027-08-05", "round": 2, "day": 36, "first": 66, "last": 68, "reading": "2 Nephi 27"},
+  {"date": "2027-08-06", "round": 2, "day": 37, "first": 68, "last": 70, "reading": "2 Nephi 28"},
+  {"date": "2027-08-07", "round": 2, "day": 38, "first": 70, "last": 72, "reading": "2 Nephi 29–30"},
+  {"date": "2027-08-08", "round": 2, "day": 39, "first": 72, "last": 74, "reading": "2 Nephi 31–32"},
+  {"date": "2027-08-09", "round": 2, "day": 40, "first": 74, "last": 76, "reading": "2 Nephi 33:1 to Jacob 1:19"},
+  {"date": "2027-08-10", "round": 2, "day": 41, "first": 76, "last": 78, "reading": "Jacob 2"},
+  {"date": "2027-08-11", "round": 2, "day": 42, "first": 78, "last": 80, "reading": "Jacob 3–4"},
+  {"date": "2027-08-12", "round": 2, "day": 43, "first": 80, "last": 82, "reading": "Jacob 5:1–28"},
+  {"date": "2027-08-13", "round": 2, "day": 44, "first": 82, "last": 84, "reading": "Jacob 5:29–60"},
+  {"date": "2027-08-14", "round": 2, "day": 45, "first": 84, "last": 86, "reading": "Jacob 5:61–6:13"},
+  {"date": "2027-08-15", "round": 2, "day": 46, "first": 86, "last": 88, "reading": "Jacob 7"},
+  {"date": "2027-08-16", "round": 2, "day": 47, "first": 88, "last": 90, "reading": "Enos 1:1 to Jarom 1:15"},
+  {"date": "2027-08-17", "round": 2, "day": 48, "first": 90, "last": 92, "reading": "Omni 1"},
+  {"date": "2027-08-18", "round": 2, "day": 49, "first": 92, "last": 94, "reading": "Words of Mormon 1:1 to Mosiah 1:18"},
+  {"date": "2027-08-19", "round": 2, "day": 50, "first": 94, "last": 96, "reading": "Mosiah 2"},
+  {"date": "2027-08-20", "round": 2, "day": 51, "first": 96, "last": 99, "reading": "Mosiah 3:1–4:12"},
+  {"date": "2027-08-21", "round": 2, "day": 52, "first": 99, "last": 101, "reading": "Mosiah 4:13–6:7"},
+  {"date": "2027-08-22", "round": 2, "day": 53, "first": 101, "last": 103, "reading": "Mosiah 7"},
+  {"date": "2027-08-23", "round": 2, "day": 54, "first": 103, "last": 105, "reading": "Mosiah 8–9"},
+  {"date": "2027-08-24", "round": 2, "day": 55, "first": 105, "last": 107, "reading": "Mosiah 10:1–11:15"},
+  {"date": "2027-08-25", "round": 2, "day": 56, "first": 107, "last": 109, "reading": "Mosiah 11:16–12:19"},
+  {"date": "2027-08-26", "round": 2, "day": 57, "first": 109, "last": 111, "reading": "Mosiah 12:20–13:24"},
+  {"date": "2027-08-27", "round": 2, "day": 58, "first": 111, "last": 113, "reading": "Mosiah 13:25–15:19"},
+  {"date": "2027-08-28", "round": 2, "day": 59, "first": 113, "last": 115, "reading": "Mosiah 15:20–16:15"},
+  {"date": "2027-08-29", "round": 2, "day": 60, "first": 115, "last": 117, "reading": "Mosiah 17:1–18:17"},
+  {"date": "2027-08-30", "round": 2, "day": 61, "first": 117, "last": 119, "reading": "Mosiah 18:18–19:15"},
+  {"date": "2027-08-31", "round": 2, "day": 62, "first": 119, "last": 121, "reading": "Mosiah 19:16–20:26"},
+  {"date": "2027-09-01", "round": 2, "day": 63, "first": 121, "last": 123, "reading": "Mosiah 21"},
+  {"date": "2027-09-02", "round": 2, "day": 64, "first": 123, "last": 125, "reading": "Mosiah 22:1–23:22"},
+  {"date": "2027-09-03", "round": 2, "day": 65, "first": 125, "last": 127, "reading": "Mosiah 23:23–24:12"},
+  {"date": "2027-09-04", "round": 2, "day": 66, "first": 127, "last": 129, "reading": "Mosiah 24:13–25:24"},
+  {"date": "2027-09-05", "round": 2, "day": 67, "first": 129, "last": 131, "reading": "Mosiah 26"},
+  {"date": "2027-09-06", "round": 2, "day": 68, "first": 131, "last": 134, "reading": "Mosiah 27"},
+  {"date": "2027-09-07", "round": 2, "day": 69, "first": 134, "last": 136, "reading": "Mosiah 28:1–29:23"},
+  {"date": "2027-09-08", "round": 2, "day": 70, "first": 136, "last": 138, "reading": "Mosiah 29:24 to Alma 1:15"},
+  {"date": "2027-09-09", "round": 2, "day": 71, "first": 138, "last": 140, "reading": "Alma 1:16–2:19"},
+  {"date": "2027-09-10", "round": 2, "day": 72, "first": 140, "last": 142, "reading": "Alma 2:20–3:27"},
+  {"date": "2027-09-11", "round": 2, "day": 73, "first": 142, "last": 144, "reading": "Alma 4:1–5:14"},
+  {"date": "2027-09-12", "round": 2, "day": 74, "first": 144, "last": 146, "reading": "Alma 5:15–48"},
+  {"date": "2027-09-13", "round": 2, "day": 75, "first": 146, "last": 148, "reading": "Alma 5:49–7:13"},
+  {"date": "2027-09-14", "round": 2, "day": 76, "first": 148, "last": 150, "reading": "Alma 7:14–8:18"},
+  {"date": "2027-09-15", "round": 2, "day": 77, "first": 150, "last": 152, "reading": "Alma 8:19–9:14"},
+  {"date": "2027-09-16", "round": 2, "day": 78, "first": 152, "last": 154, "reading": "Alma 9:15–10:14"},
+  {"date": "2027-09-17", "round": 2, "day": 79, "first": 154, "last": 156, "reading": "Alma 10:15–11:25"},
+  {"date": "2027-09-18", "round": 2, "day": 80, "first": 156, "last": 158, "reading": "Alma 11:26–12:18"},
+  {"date": "2027-09-19", "round": 2, "day": 81, "first": 158, "last": 160, "reading": "Alma 12:19–13:16"},
+  {"date": "2027-09-20", "round": 2, "day": 82, "first": 160, "last": 162, "reading": "Alma 13:17–14:16"},
+  {"date": "2027-09-21", "round": 2, "day": 83, "first": 162, "last": 164, "reading": "Alma 14:17–15:19"},
+  {"date": "2027-09-22", "round": 2, "day": 84, "first": 164, "last": 166, "reading": "Alma 16:1–17:17"},
+  {"date": "2027-09-23", "round": 2, "day": 85, "first": 166, "last": 168, "reading": "Alma 17:18–18:23"},
+  {"date": "2027-09-24", "round": 2, "day": 86, "first": 168, "last": 170, "reading": "Alma 18:24–19:16"},
+  {"date": "2027-09-25", "round": 2, "day": 87, "first": 170, "last": 172, "reading": "Alma 19:17–20:15"},
+  {"date": "2027-09-26", "round": 2, "day": 88, "first": 172, "last": 174, "reading": "Alma 20:16–21:23"},
+  {"date": "2027-09-27", "round": 2, "day": 89, "first": 174, "last": 176, "reading": "Alma 22"},
+  {"date": "2027-09-28", "round": 2, "day": 90, "first": 176, "last": 178, "reading": "Alma 23:1–24:19"},
+  {"date": "2027-09-29", "round": 2, "day": 91, "first": 178, "last": 180, "reading": "Alma 24:20–25:17"},
+  {"date": "2027-09-30", "round": 2, "day": 92, "first": 180, "last": 182, "reading": "Alma 26"},
+  {"date": "2027-10-01", "round": 2, "day": 93, "first": 182, "last": 185, "reading": "Alma 27–28"},
+  {"date": "2027-10-02", "round": 2, "day": 94, "first": 185, "last": 187, "reading": "Alma 29:1–30:18"},
+  {"date": "2027-10-03", "round": 2, "day": 95, "first": 187, "last": 189, "reading": "Alma 30:19–60"},
+  {"date": "2027-10-04", "round": 2, "day": 96, "first": 189, "last": 191, "reading": "Alma 31"},
+  {"date": "2027-10-05", "round": 2, "day": 97, "first": 191, "last": 193, "reading": "Alma 32:1–28"},
+  {"date": "2027-10-06", "round": 2, "day": 98, "first": 193, "last": 195, "reading": "Alma 32:29–33:23"},
+  {"date": "2027-10-07", "round": 2, "day": 99, "first": 195, "last": 198, "reading": "Alma 34"},
+  {"date": "2027-10-08", "round": 2, "day": 100, "first": 198, "last": 200, "reading": "Alma 35:1–36:15"},
+  {"date": "2027-10-09", "round": 2, "day": 101, "first": 200, "last": 202, "reading": "Alma 36:16–37:20"},
+  {"date": "2027-10-10", "round": 2, "day": 102, "first": 202, "last": 204, "reading": "Alma 37:21–47"},
+  {"date": "2027-10-11", "round": 2, "day": 103, "first": 204, "last": 206, "reading": "Alma 38–39"},
+  {"date": "2027-10-12", "round": 2, "day": 104, "first": 206, "last": 208, "reading": "Alma 40–41"},
+  {"date": "2027-10-13", "round": 2, "day": 105, "first": 208, "last": 210, "reading": "Alma 42"},
+  {"date": "2027-10-14", "round": 2, "day": 106, "first": 210, "last": 212, "reading": "Alma 43:1–38"},
+  {"date": "2027-10-15", "round": 2, "day": 107, "first": 212, "last": 214, "reading": "Alma 43:39–44:24"},
+  {"date": "2027-10-16", "round": 2, "day": 108, "first": 214, "last": 215, "reading": "Alma 45"},
+  {"date": "2027-10-17", "round": 2, "day": 109, "first": 215, "last": 217, "reading": "Alma 46"},
+  {"date": "2027-10-18", "round": 2, "day": 110, "first": 217, "last": 219, "reading": "Alma 47"},
+  {"date": "2027-10-19", "round": 2, "day": 111, "first": 219, "last": 221, "reading": "Alma 48:1–49:17"},
+  {"date": "2027-10-20", "round": 2, "day": 112, "first": 221, "last": 223, "reading": "Alma 49:18–50:23"},
+  {"date": "2027-10-21", "round": 2, "day": 113, "first": 223, "last": 225, "reading": "Alma 50:24–51:21"},
+  {"date": "2027-10-22", "round": 2, "day": 114, "first": 225, "last": 227, "reading": "Alma 51:22–52:19"},
+  {"date": "2027-10-23", "round": 2, "day": 115, "first": 227, "last": 229, "reading": "Alma 52:20–53:23"},
+  {"date": "2027-10-24", "round": 2, "day": 116, "first": 229, "last": 231, "reading": "Alma 54:1–55:17"},
+  {"date": "2027-10-25", "round": 2, "day": 117, "first": 231, "last": 233, "reading": "Alma 55:18–56:19"},
+  {"date": "2027-10-26", "round": 2, "day": 118, "first": 233, "last": 235, "reading": "Alma 56:20–57"},
+  {"date": "2027-10-27", "round": 2, "day": 119, "first": 235, "last": 237, "reading": "Alma 57"},
+  {"date": "2027-10-28", "round": 2, "day": 120, "first": 237, "last": 239, "reading": "Alma 58"},
+  {"date": "2027-10-29", "round": 2, "day": 121, "first": 239, "last": 241, "reading": "Alma 59:1–60:17"},
+  {"date": "2027-10-30", "round": 2, "day": 122, "first": 241, "last": 243, "reading": "Alma 60:18–61:21"},
+  {"date": "2027-10-31", "round": 2, "day": 123, "first": 243, "last": 245, "reading": "Alma 62:1–36"},
+  {"date": "2027-11-01", "round": 2, "day": 124, "first": 245, "last": 247, "reading": "Alma 62:37–63:17"},
+  {"date": "2027-11-02", "round": 2, "day": 125, "first": 247, "last": 249, "reading": "Helaman 1"},
+  {"date": "2027-11-03", "round": 2, "day": 126, "first": 249, "last": 251, "reading": "Helaman 2:1–3:22"},
+  {"date": "2027-11-04", "round": 2, "day": 127, "first": 251, "last": 253, "reading": "Helaman 3:23–4:26"},
+  {"date": "2027-11-05", "round": 2, "day": 128, "first": 253, "last": 256, "reading": "Helaman 5:1–39"},
+  {"date": "2027-11-06", "round": 2, "day": 129, "first": 256, "last": 258, "reading": "Helaman 5:40–6:19"},
+  {"date": "2027-11-07", "round": 2, "day": 130, "first": 258, "last": 260, "reading": "Helaman 6:20–7:16"},
+  {"date": "2027-11-08", "round": 2, "day": 131, "first": 260, "last": 262, "reading": "Helaman 7:17–8:15"},
+  {"date": "2027-11-09", "round": 2, "day": 132, "first": 262, "last": 264, "reading": "Helaman 8:16–9:20"},
+  {"date": "2027-11-10", "round": 2, "day": 133, "first": 264, "last": 266, "reading": "Helaman 9:21–10:19"},
+  {"date": "2027-11-11", "round": 2, "day": 134, "first": 266, "last": 268, "reading": "Helaman 11"},
+  {"date": "2027-11-12", "round": 2, "day": 135, "first": 268, "last": 270, "reading": "Helaman 12:1–13:16"},
+  {"date": "2027-11-13", "round": 2, "day": 136, "first": 270, "last": 272, "reading": "Helaman 13:17–14:19"},
+  {"date": "2027-11-14", "round": 2, "day": 137, "first": 272, "last": 274, "reading": "Helaman 14:20–15:17"},
+  {"date": "2027-11-15", "round": 2, "day": 138, "first": 274, "last": 276, "reading": "Helaman 16:1 to 3 Nephi 1:16"},
+  {"date": "2027-11-16", "round": 2, "day": 139, "first": 276, "last": 278, "reading": "3 Nephi 1:17–2:19"},
+  {"date": "2027-11-17", "round": 2, "day": 140, "first": 278, "last": 279, "reading": "3 Nephi 3"},
+  {"date": "2027-11-18", "round": 2, "day": 141, "first": 279, "last": 281, "reading": "3 Nephi 4"},
+  {"date": "2027-11-19", "round": 2, "day": 142, "first": 281, "last": 283, "reading": "3 Nephi 5:1–6:14"},
+  {"date": "2027-11-20", "round": 2, "day": 143, "first": 283, "last": 285, "reading": "3 Nephi 6:15–7:26"},
+  {"date": "2027-11-21", "round": 2, "day": 144, "first": 285, "last": 286, "reading": "3 Nephi 8"},
+  {"date": "2027-11-22", "round": 2, "day": 145, "first": 286, "last": 288, "reading": "3 Nephi 9–10"},
+  {"date": "2027-11-23", "round": 2, "day": 146, "first": 288, "last": 291, "reading": "3 Nephi 11"},
+  {"date": "2027-11-24", "round": 2, "day": 147, "first": 291, "last": 293, "reading": "3 Nephi 12:1–37"},
+  {"date": "2027-11-25", "round": 2, "day": 148, "first": 293, "last": 295, "reading": "3 Nephi 12:38–13:18"},
+  {"date": "2027-11-26", "round": 2, "day": 149, "first": 295, "last": 297, "reading": "3 Nephi 13:19–14:27"},
+  {"date": "2027-11-27", "round": 2, "day": 150, "first": 297, "last": 299, "reading": "3 Nephi 15–16"},
+  {"date": "2027-11-28", "round": 2, "day": 151, "first": 299, "last": 301, "reading": "3 Nephi 17:1–18:17"},
+  {"date": "2027-11-29", "round": 2, "day": 152, "first": 301, "last": 303, "reading": "3 Nephi 18:18–19:14"},
+  {"date": "2027-11-30", "round": 2, "day": 153, "first": 303, "last": 305, "reading": "3 Nephi 19:15–20:22"},
+  {"date": "2027-12-01", "round": 2, "day": 154, "first": 305, "last": 307, "reading": "3 Nephi 20:23–21:18"},
+  {"date": "2027-12-02", "round": 2, "day": 155, "first": 307, "last": 309, "reading": "3 Nephi 21:19–22:17"},
+  {"date": "2027-12-03", "round": 2, "day": 156, "first": 309, "last": 311, "reading": "3 Nephi 23–24"},
+  {"date": "2027-12-04", "round": 2, "day": 157, "first": 311, "last": 312, "reading": "3 Nephi 25–26"},
+  {"date": "2027-12-05", "round": 2, "day": 158, "first": 312, "last": 314, "reading": "3 Nephi 27"},
+  {"date": "2027-12-06", "round": 2, "day": 159, "first": 314, "last": 316, "reading": "3 Nephi 28"},
+  {"date": "2027-12-07", "round": 2, "day": 160, "first": 316, "last": 318, "reading": "3 Nephi 29:1 to 4 Nephi 1:23"},
+  {"date": "2027-12-08", "round": 2, "day": 161, "first": 318, "last": 319, "reading": "4 Nephi 1:24–49"},
+  {"date": "2027-12-09", "round": 2, "day": 162, "first": 319, "last": 321, "reading": "Mormon 1:1–2:15"},
+  {"date": "2027-12-10", "round": 2, "day": 163, "first": 321, "last": 323, "reading": "Mormon 2:16–3:22"},
+  {"date": "2027-12-11", "round": 2, "day": 164, "first": 323, "last": 325, "reading": "Mormon 4–5"},
+  {"date": "2027-12-12", "round": 2, "day": 165, "first": 325, "last": 327, "reading": "Mormon 6–7"},
+  {"date": "2027-12-13", "round": 2, "day": 166, "first": 327, "last": 329, "reading": "Mormon 8"},
+  {"date": "2027-12-14", "round": 2, "day": 167, "first": 329, "last": 331, "reading": "Mormon 9"},
+  {"date": "2027-12-15", "round": 2, "day": 168, "first": 331, "last": 333, "reading": "Ether 1"},
+  {"date": "2027-12-16", "round": 2, "day": 169, "first": 333, "last": 335, "reading": "Ether 2:1–3:16"},
+  {"date": "2027-12-17", "round": 2, "day": 170, "first": 335, "last": 337, "reading": "Ether 3:17–5:6"},
+  {"date": "2027-12-18", "round": 2, "day": 171, "first": 337, "last": 339, "reading": "Ether 6"},
+  {"date": "2027-12-19", "round": 2, "day": 172, "first": 339, "last": 340, "reading": "Ether 7"},
+  {"date": "2027-12-20", "round": 2, "day": 173, "first": 340, "last": 341, "reading": "Ether 8"},
+  {"date": "2027-12-21", "round": 2, "day": 174, "first": 341, "last": 343, "reading": "Ether 9"},
+  {"date": "2027-12-22", "round": 2, "day": 175, "first": 343, "last": 345, "reading": "Ether 10"},
+  {"date": "2027-12-23", "round": 2, "day": 176, "first": 345, "last": 347, "reading": "Ether 11:1–12:22"},
+  {"date": "2027-12-24", "round": 2, "day": 177, "first": 347, "last": 349, "reading": "Ether 12:23–13:12"},
+  {"date": "2027-12-25", "round": 2, "day": 178, "first": 349, "last": 351, "reading": "Ether 13:13–14:17"},
+  {"date": "2027-12-26", "round": 2, "day": 179, "first": 351, "last": 353, "reading": "Ether 14:18–15:19"},
+  {"date": "2027-12-27", "round": 2, "day": 180, "first": 353, "last": 356, "reading": "Ether 15:20 to Moroni 6:9"},
+  {"date": "2027-12-28", "round": 2, "day": 181, "first": 356, "last": 358, "reading": "Moroni 7:1–33"},
+  {"date": "2027-12-29", "round": 2, "day": 182, "first": 358, "last": 360, "reading": "Moroni 7:34–8:16"},
+  {"date": "2027-12-30", "round": 2, "day": 183, "first": 360, "last": 362, "reading": "Moroni 8:17–9:26"},
+  {"date": "2027-12-31", "round": 2, "day": 184, "first": 362, "last": 365, "reading": "Moroni 10"}
+]</script>
 <script>
 "use strict";
-const days = JSON.parse(document.getElementById("lessons").textContent);
-const ids = ["lesson-date", "today", "reading", "day-number", "verse-count", "scriptures", "summary-text", "application-text",
-  "complete", "status", "previous", "next", "progress-label", "progress", "resume", "month",
+const lessons = JSON.parse(document.getElementById("lessons").textContent);
+const days = JSON.parse(document.getElementById("reading-plan").textContent).map(day => {
+  const passages = lessons.slice(day.first, day.last).map(passage => ({
+    ...passage, key: day.round + ":" + passage.date,
+  }));
+  return { ...day, passages, count: passages.reduce((sum, passage) => sum + passage.count, 0) };
+});
+const rounds = [1, 2].map(round => days.filter(day => day.round === round));
+const passageKeys = new Set(days.flatMap(day => day.passages.map(passage => passage.key)));
+const template = document.getElementById("passage-template");
+const ids = ["lesson-date", "today", "reading", "round-number", "day-number", "verse-count", "passages", "passage-count",
+  "complete", "status", "previous", "next", "progress-label", "progress", "first-progress", "second-progress", "resume", "month",
   "previous-month", "next-month", "dates", "month-stat"];
 const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
-const storageKey = "book-of-mormon-2027-completed-v1";
+const storageKey = "book-of-mormon-2027-passages-v2";
+const oldStorageKey = "book-of-mormon-2027-completed-v1";
 const dayIndex = new Map(days.map((entry, index) => [entry.date, index]));
 const formatDate = new Intl.DateTimeFormat("en-US", {weekday: "long", month: "long", day: "numeric", timeZone: "UTC"});
 const formatMonth = new Intl.DateTimeFormat("en-US", {month: "long", timeZone: "UTC"});
@@ -564,13 +966,18 @@ const monthEntries = Array.from({length: 12}, (_, index) =>
   days.filter(day => Number(day.date.slice(5, 7)) === index + 1));
 let storageAvailable = true;
 
-function loadProgress() {
+function loadProgress(fallback = new Set()) {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return new Set(Array.isArray(saved) ? saved.filter(date => dayIndex.has(date)) : []);
+    const current = localStorage.getItem(storageKey);
+    const saved = JSON.parse(current ?? localStorage.getItem(oldStorageKey) ?? "[]");
+    const keys = Array.isArray(saved) ? saved : [];
+    // Old checkmarks referred to one passage each, so they count toward the first read.
+    const progress = current === null ? keys.map(date => "1:" + date) : keys;
+    storageAvailable = true;
+    return new Set(progress.filter(key => passageKeys.has(key)));
   } catch {
     storageAvailable = false;
-    return new Set();
+    return fallback;
   }
 }
 
@@ -596,6 +1003,10 @@ let completed = loadProgress();
 let selected = dayIndex.get(location.hash.slice(1)) ?? getTodayIndex();
 let visibleMonth = monthOf(days[selected].date);
 
+function isDayRead(day) {
+  return day.passages.every(passage => completed.has(passage.key));
+}
+
 for (const [index, entries] of monthEntries.entries()) {
   el.month.add(new Option(formatMonth.format(utcDate(entries[0].date)), String(index)));
 }
@@ -614,7 +1025,7 @@ function renderCalendar() {
   }
   let readCount = 0;
   for (const day of entries) {
-    const done = completed.has(day.date);
+    const done = isDayRead(day);
     readCount += Number(done);
     const button = document.createElement("button");
     button.type = "button";
@@ -632,11 +1043,39 @@ function renderCalendar() {
 }
 
 function renderProgress() {
+  const roundCounts = rounds.map(round => round.filter(isDayRead).length);
+  const daysRead = roundCounts[0] + roundCounts[1];
   const count = document.createElement("strong");
-  count.textContent = String(completed.size);
+  count.textContent = String(daysRead);
   el["progress-label"].replaceChildren(count, " of " + days.length + " days read");
-  el.progress.value = completed.size;
-  el.resume.hidden = completed.size === days.length;
+  el.progress.value = daysRead;
+  el["first-progress"].textContent = roundCounts[0] + " of " + rounds[0].length + " days";
+  el["second-progress"].textContent = roundCounts[1] + " of " + rounds[1].length + " days";
+  el.resume.hidden = daysRead === days.length;
+}
+
+function renderPassage(passage) {
+  const section = template.content.firstElementChild.cloneNode(true);
+  const heading = section.querySelector("h3");
+  heading.textContent = passage.reading;
+  heading.id = "passage-title-" + passage.key;
+  section.setAttribute("aria-labelledby", heading.id);
+  const check = section.querySelector("input");
+  check.id = "passage-read-" + passage.key;
+  check.dataset.key = passage.key;
+  check.checked = completed.has(passage.key);
+  check.setAttribute("aria-label", "Mark " + passage.reading + " as read");
+  section.querySelector(".summary p").textContent = passage.summary;
+  section.querySelector(".application p").textContent = passage.application;
+  for (const part of passage.parts) {
+    const link = document.createElement("a");
+    link.href = part.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Read " + part.label + " ↗";
+    section.querySelector(".scriptures").append(link);
+  }
+  return section;
 }
 
 function render() {
@@ -646,21 +1085,15 @@ function render() {
   el["lesson-date"].textContent = formatDate.format(utcDate(day.date));
   el.today.textContent = date < days[0].date ? "Go to Jan 1" : date > days[days.length - 1].date ? "Go to Dec 31" : "Today";
   el.reading.textContent = day.reading;
-  el["day-number"].textContent = "Day " + (selected + 1) + " of " + days.length;
+  el["round-number"].textContent = "Read " + day.round + " of 2";
+  el["day-number"].textContent = "Day " + day.day + " of " + rounds[day.round - 1].length;
   el["verse-count"].textContent = day.count + " verses";
-  el["summary-text"].textContent = day.summary;
-  el["application-text"].textContent = day.application;
-  el.scriptures.replaceChildren(...day.parts.map(part => {
-    const link = document.createElement("a");
-    link.href = part.url;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = (day.parts.length === 1 ? "Read in Gospel Library" : "Read " + part.label) + " ↗";
-    return link;
-  }));
-  const done = completed.has(day.date);
+  el.passages.replaceChildren(...day.passages.map(renderPassage));
+  const done = isDayRead(day);
   el.complete.setAttribute("aria-pressed", String(done));
-  el.complete.textContent = done ? "✓ Read · undo" : "Mark as read";
+  el.complete.textContent = done ? "✓ Day read · undo" : "Mark day as read";
+  const passagesRead = day.passages.filter(passage => completed.has(passage.key)).length;
+  el["passage-count"].textContent = passagesRead + " of " + day.passages.length + " passages read";
   el.status.textContent = storageAvailable ? "" : "Progress saving is unavailable in this browser.";
   el.previous.disabled = selected === 0;
   el.next.disabled = selected === days.length - 1;
@@ -684,24 +1117,11 @@ function selectMonth(index) {
   renderCalendar();
 }
 
-el.previous.addEventListener("click", () => selectDay(selected - 1));
-el.next.addEventListener("click", () => selectDay(selected + 1));
-el.today.addEventListener("click", () => selectDay(getTodayIndex()));
-el.resume.addEventListener("click", () => selectDay(days.findIndex(day => !completed.has(day.date))));
-el.month.addEventListener("change", () => selectMonth(Number(el.month.value)));
-el["previous-month"].addEventListener("click", () => selectMonth(visibleMonth - 1));
-el["next-month"].addEventListener("click", () => selectMonth(visibleMonth + 1));
-el.dates.addEventListener("click", event => {
-  const button = event.target.closest("button[data-date]");
-  if (button) selectDay(dayIndex.get(button.dataset.date));
-});
-el.complete.addEventListener("click", () => {
-  const {date} = days[selected];
-  const latest = loadProgress();
-  if (storageAvailable) completed = latest;
-  const markRead = !completed.has(date);
-  if (markRead) completed.add(date);
-  else completed.delete(date);
+function setRead(keys, markRead) {
+  for (const key of keys) {
+    if (markRead) completed.add(key);
+    else completed.delete(key);
+  }
   try {
     localStorage.setItem(storageKey, JSON.stringify([...completed]));
     storageAvailable = true;
@@ -710,13 +1130,37 @@ el.complete.addEventListener("click", () => {
   }
   render();
   if (storageAvailable) el.status.textContent = markRead ? "Progress saved" : "Marked unread";
+}
+
+el.previous.addEventListener("click", () => selectDay(selected - 1));
+el.next.addEventListener("click", () => selectDay(selected + 1));
+el.today.addEventListener("click", () => selectDay(getTodayIndex()));
+el.resume.addEventListener("click", () => selectDay(days.findIndex(day => !isDayRead(day))));
+el.month.addEventListener("change", () => selectMonth(Number(el.month.value)));
+el["previous-month"].addEventListener("click", () => selectMonth(visibleMonth - 1));
+el["next-month"].addEventListener("click", () => selectMonth(visibleMonth + 1));
+el.dates.addEventListener("click", event => {
+  const button = event.target.closest("button[data-date]");
+  if (button) selectDay(dayIndex.get(button.dataset.date));
+});
+el.passages.addEventListener("change", event => {
+  const check = event.target;
+  if (!check.matches("input[data-key]")) return;
+  completed = loadProgress(completed);
+  setRead([check.dataset.key], check.checked);
+  document.getElementById(check.id).focus();
+});
+el.complete.addEventListener("click", () => {
+  completed = loadProgress(completed);
+  const day = days[selected];
+  setRead(day.passages.map(passage => passage.key), !isDayRead(day));
 });
 window.addEventListener("popstate", () => selectDay(dayIndex.get(location.hash.slice(1)) ?? getTodayIndex(), {
   focus: false, updateUrl: false
 }));
 window.addEventListener("storage", event => {
-  if (event.key === storageKey || event.key === null) {
-    completed = loadProgress();
+  if (event.key === storageKey || event.key === oldStorageKey || event.key === null) {
+    completed = loadProgress(completed);
     render();
   }
 });
